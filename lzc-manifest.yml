@@ -116,6 +116,7 @@ services:
       - /lzcapp/var/data/${LAZYCAT_BOX_NAME}/outline/outline-data:/data/outline-data
       - /lzcapp/var/data/outline/etc/server/.env:/opt/outline/build/server/.env
       - /lzcapp/pkg/content/build/server/env.js:/opt/outline/build/server/env.js # 避免 wss 连接被 URL 环境变量影响，导致转发之后无法连接
+      - /lzcapp/pkg/content/build/server/storage/files/LocalStorage.js:/opt/outline/build/server/storage/files/LocalStorage.js # 修复图片获取地址
     depends_on:
       - redis
     setup_script: mkdir -p /data/outline-data && chmod -R 777 /data/outline-data
